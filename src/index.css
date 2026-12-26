@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@theme { --color-ink:#0a0d1f; --color-panel:#12172f; --color-line:#262d52; --color-soft:#a7aecb; --color-violet:#8b7bff; --color-blue:#4ea8ff;
+ --font-display:"Space Grotesk",sans-serif; --font-sans:Inter,sans-serif; }
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{@apply bg-ink text-white font-sans antialiased;}
+h1,h2,h3{font-family:var(--font-display)}
+:focus-visible{outline:2px solid var(--color-blue);outline-offset:3px}
+@layer components{
+ .btn{@apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-5 py-2.5 text-sm font-semibold transition hover:border-violet disabled:cursor-not-allowed disabled:opacity-50;}
+ .primary{@apply border-0 bg-linear-to-r from-violet to-blue text-ink;}
+ .card{@apply rounded-2xl border border-line bg-panel p-6 transition hover:-translate-y-1 hover:border-violet;}
+ .tag{@apply rounded-full border border-line px-3 py-1 text-xs text-soft;}
+ .field{@apply w-full rounded-lg border border-line bg-ink px-4 py-3 text-sm;}
+}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40rem 30rem at 80% 20%,#8b7bff33,transparent 70%),radial-gradient(30rem 24rem at 10% 80%,#4ea8ff22,transparent 70%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-3%,3%,0)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
